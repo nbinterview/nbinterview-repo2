@@ -1,24 +1,48 @@
 import express from 'express';
-import cors from 'cors';
 import mongoose from 'mongoose';
-import router from './models/bookrouter.js';
-import 'dotenv/config';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import expenseRoutes from './routes/expenseRoutes.js';
+import bookrouter from './models/bookrouter.js';
+import { errorHandler, AppError } from './middleware/errorHandler.js';
+
+dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+// Middleware
+app.use(cors({ origin: 'http://localhost:3000' }));
 app.use(express.json());
-app.use(express.urlencoded({extended: true}))
 
-app.use('/', router)
+app.use(express.urlencoded({ extended: true }))
+
+// Routes
+app.use('/', bookrouter)
+app.use('/api/expenses', expenseRoutes);
+
+
+
+// Catch-all for unknown routes
+app.use((req, res, next) => {
+    next(new AppError(`Route ${req.originalUrl} not found`, 404));
+});
+
+
+// Central Error-Handling Middleware
+app.use(errorHandler);
+
 
 const port = process.env.PORT || 5000;
 const url = process.env.MONGODB_URI;
 
-mongoose.connect("mongodb://localhost:27017/books")
-.then(() => console.log("MongoDB Connected"))
-.catch((err) => console.log(err))
 
-app.listen(5000, () => {
-    console.log("Server connected... port run on: ", port, url)
-})
+// Database Connection & Server Start
+mongoose
+    .connect(url)
+    .then(() => {
+        console.log('Connected to MongoDB');
+        app.listen(PORT, () => console.log(`Backend running on http://localhost:${port}`));
+    })
+    .catch((err) => console.error('MongoDB connection error:', err));
+
