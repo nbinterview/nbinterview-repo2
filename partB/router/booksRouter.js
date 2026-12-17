@@ -3,6 +3,7 @@ const booksController = require("../controller/booksController")
 
 const booksRouter = express.Router()
 
-booksRouter.get("/getBooks",booksController.getBooks)
-booksRouter.post("/getBooks",booksController.addBooks)
+booksRouter.get("/books",booksController.getBooks)
+booksRouter.post("/books",booksController.addBooks)
+booksRouter.delete("/books/:id",booksController.deleteBook)
 module.exports = booksRouter

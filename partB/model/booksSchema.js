@@ -1,28 +1,34 @@
 const mongoose = require("mongoose")
 
 
-const Schema = new mongoose.Schema
+const Schema = mongoose.Schema
 
 
-const bookShema = Schema({
-    title :{
-        type:String,
-        required:true
+const bookShema = new Schema({
+    title: {
+        type: String,
+        required: true
     },
-    author:{
-        type:String,
-        required:true
+    author: {
+        type: String,
+        required: true
     },
-    price:{
-        type : Number,
-        required:true,
-        min: [1, 'Must be at least 1, got {VALUE}'], 
+    price: {
+        type: Number,
+        required: true,
+        min: [1, 'Must be at least 1, got {VALUE}'],
     },
-    inStock : {
+    inStock: {
         type: Boolean,
-        default : true
+        default: true
+    },
+    createdAt: {
+        type: Date,
+
     }
+
+
 })
 
-const booksModel = mongoose.model("Books" , bookShema)
+const booksModel = mongoose.model("Books", bookShema)
 module.exports = booksModel

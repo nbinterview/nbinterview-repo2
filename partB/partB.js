@@ -2,9 +2,11 @@ const express = require("express")
 require("dotenv").config()
 const mongoose = require("mongoose")
 const cors = require("cors")
+const booksRouter = require("./router/booksRouter")
 
 const app = express()
-
+app.use(express.json())
+app.use(cors())
 
 const PORT = process.env.PORT || 4000
 
@@ -20,6 +22,8 @@ const dbRun = async()=>{
 }
 
 dbRun()
+
+app.use("/api",booksRouter)
 app.listen(PORT , (err)=>{
     if(err){
         console.log(err)
